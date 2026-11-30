@@ -189,6 +189,17 @@ svg text{fill:var(--ink);font-family:var(--serif)}
 .ops-table{width:100%;border-collapse:collapse;font-size:13.5px}.ops-table th,.ops-table td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}.ops-table th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ops-table td:last-child{white-space:nowrap}
 .rag{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;font-weight:700;white-space:nowrap}.rag.g{background:#e3f1e8;color:#2f6f4f}.rag.a{background:var(--gold-pale);color:var(--gold)}.rag.p{background:var(--pale);color:var(--accent)}
 .ops-note{background:var(--pale);border-left:3px solid var(--accent);padding:9px 12px;font-size:13px;margin-top:14px}
+.risk-sum{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+.risk-sum>div{background:var(--soft,#f6f4f0);border-radius:6px;padding:8px 14px;min-width:110px;text-align:center}
+.risk-sum b{display:block;font-size:20px;line-height:1.1}
+.risk-sum span{font-size:11.5px;color:var(--muted,#55616a)}
+.risk-sum b.rc.high{color:#8e263e}.risk-sum b.rc.open{color:var(--accent)}.risk-sum b.rc.watch{color:#8a5a12}.risk-sum b.rc.closed{color:#3d6650}
+.risk-table td:first-child{min-width:190px}
+.trend{display:inline-block;font-weight:700;font-size:14px}
+.trend.up{color:#8e263e}.trend.down{color:#3d6650}.trend.flat{color:#55616a}
+.swot-sum th,.swot-sum td{vertical-align:top}
+.swot-sum td:nth-child(n+3){font-size:12.5px}
+
 .ops-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.ops-mini>div{background:var(--soft);padding:8px 10px}.ops-mini b{display:block;font-size:20px;color:var(--accent)}.ops-mini span{font-size:12px;color:var(--muted)}
 .pm-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}.pm-table th,.pm-table td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.pm-table th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .pm-table td:first-child{min-width:180px}.pm-charter{border-left:4px solid var(--accent);background:var(--soft);padding:14px 16px;margin-top:18px}
@@ -834,6 +845,9 @@ body.print-ex #exec{display:block!important;padding:0}body.print-ex #ex-reports{
 @media(max-width:760px){.topbar .wrap{flex-wrap:wrap;row-gap:6px;padding-bottom:6px}.modes{order:9;width:100%;margin-left:0!important}.mode-b{flex:1}
 .ex-sig,.ex-figs,.ex-two,.ex-aud{grid-template-columns:1fr}.modes{margin-left:0}.mode-b{padding:6px 8px;font-size:12px}body.mode-exec .primary-nav{display:none}}
 @media print{.modes{display:none}.ex-enl,.sg-go,.ex-acts{display:none}.exec{break-after:page}.ex-fig .ex-body{max-height:none}}
+.ex-from{margin:8px 0 10px;padding:8px 12px;border-left:4px solid var(--gold,#8a5f17);background:var(--paper);font-size:14px}
+.ex-sheet .rp-tile.ex-hit{outline:3px solid var(--gold,#8a5f17);outline-offset:3px;box-shadow:0 0 0 7px rgba(138,95,23,.14);transition:outline-color .5s,box-shadow .5s}
+@media print{.ex-from{display:none!important}}
 </style>
 </head>
 <body><script id="nf-js">/* Section changes: quick fade-out, jump, fade-in. Never an animated scroll. */
@@ -930,6 +944,7 @@ window.addEventListener('click',function(e){
   <div class="ex-rh"><div><h3>Sample reports · one page, a tab for each audience</h3><span>Pick an audience, then a report. Each one is the full report, built from the same synthetic dataset.</span></div><button type="button" class="button" id="ex-print">Print this report</button></div>
   <div class="ex-tabs" role="tablist" aria-label="Audience" id="ex-tabs"></div>
   <div class="ex-cad" role="group" aria-label="Reports for this audience" id="ex-cad"></div>
+  <p class="ex-from" id="ex-from" role="status" hidden></p>
   <div class="ex-sheet" id="ex-sheet" aria-live="polite"></div>
  </div>
 </section>
@@ -1162,35 +1177,42 @@ window.addEventListener('click',function(e){
   </div>
  </div>
 
- <h3 class="sub" id="project-raid">RAID and benefits</h3>
- <div class="two">
-  <div class="panel">
-   <h3>RAID</h3>
-   <div class="table-scroll"><table class="ops-table">
-    <thead><tr><th>Risk</th><th>Owner</th><th>Mitigation</th><th>Review</th></tr></thead>
-    <tbody>
-     <tr><td>Pledge schedule missing or unsigned</td><td>Director</td><td>Agreement review with Major Giving</td><td>Mar 5</td></tr>
-     <tr><td>Restricted gift posted to the wrong fund</td><td>Director and Finance</td><td>Parallel tie-out and second reviewer</td><td>Mar 26</td></tr>
-     <tr><td>NXT release conflicts with close</td><td>Director and IT</td><td>Release freeze during close</td><td>Apr 16</td></tr>
-     <tr><td>Duplicate records split a pledge</td><td>DBA</td><td>Match rules and manual merge review</td><td>Mar 19</td></tr>
-     <tr><td>Board report uses a different definition</td><td>Director</td><td>One definition and Finance sign-off</td><td>Apr 30</td></tr>
-     <tr><td>Prospect score encodes bias</td><td>Prospect Research</td><td>Holdout test and human review</td><td>May 14</td></tr>
-    </tbody>
-   </table></div>
+ <h3 class="sub" id="project-raid">Risk tracking and benefits</h3>
+ <div class="panel">
+  <h3>Risk register</h3>
+  <p class="ops-note" style="margin-top:0"><b>Severity</b> combines likelihood and impact: high if either is high and the other is medium or high, low if both are low, medium otherwise. <b>Status</b> is open (not yet mitigated), monitoring (mitigation under way) or closed. Reviewed every two weeks with the VP.</p>
+  <div class="risk-sum" role="list">
+   <div role="listitem"><b>7</b><span>Risks tracked</span></div>
+   <div role="listitem"><b class="rc high">2</b><span>High severity</span></div>
+   <div role="listitem"><b class="rc open">3</b><span>Open</span></div>
+   <div role="listitem"><b class="rc watch">4</b><span>Monitoring</span></div>
+   <div role="listitem"><b class="rc closed">0</b><span>Closed this quarter</span></div>
   </div>
-  <div class="panel">
-   <h3>Benefits</h3>
-   <div class="table-scroll"><table class="ops-table">
-    <thead><tr><th>Project</th><th>Baseline</th><th>Target</th><th>Review</th></tr></thead>
-    <tbody>
-     <tr><td>Campaign close</td><td>18 open pledges</td><td>100% scheduled</td><td>Jun 30</td></tr>
-     <tr><td>NXT optimization</td><td>12 manual steps</td><td>8 or fewer</td><td>Apr 16</td></tr>
-     <tr><td>Data quality</td><td>94.2% address</td><td>95.0%</td><td>Mar 19</td></tr>
-     <tr><td>Board reporting</td><td>3 report versions</td><td>1 signed version</td><td>Apr 30</td></tr>
-     <tr><td>AI scoring</td><td>Baseline review</td><td>Validated lift</td><td>May 14</td></tr>
-    </tbody>
-   </table></div>
-  </div>
+  <div class="table-scroll"><table class="ops-table risk-table">
+   <thead><tr><th>Risk</th><th>Likelihood × impact</th><th>Severity</th><th>Status</th><th>Trend</th><th>Owner</th><th>Mitigation</th><th>Next review</th></tr></thead>
+   <tbody>
+    <tr><td>Pledge schedule missing or unsigned</td><td>Medium × High</td><td><span class="urg high">High</span></td><td><span class="rag p">Open</span></td><td><span class="trend flat" title="Steady">→</span></td><td>Director</td><td>Agreement review with Major Giving</td><td>Mar 5</td></tr>
+    <tr><td>Restricted gift posted to the wrong fund</td><td>Low × High</td><td><span class="urg medium">Medium</span></td><td><span class="rag a">Monitoring</span></td><td><span class="trend down" title="Improving">↓</span></td><td>Director and Finance</td><td>Parallel tie-out and second reviewer</td><td>Mar 26</td></tr>
+    <tr><td>NXT release conflicts with close</td><td>Medium × Medium</td><td><span class="urg medium">Medium</span></td><td><span class="rag p">Open</span></td><td><span class="trend flat" title="Steady">→</span></td><td>Director and IT</td><td>Release freeze during close</td><td>Apr 16</td></tr>
+    <tr><td>Duplicate records split a pledge</td><td>High × Medium</td><td><span class="urg high">High</span></td><td><span class="rag a">Monitoring</span></td><td><span class="trend flat" title="Steady">→</span></td><td>DBA</td><td>Match rules and manual merge review</td><td>Mar 19</td></tr>
+    <tr><td>Board report uses a different definition</td><td>Medium × Medium</td><td><span class="urg medium">Medium</span></td><td><span class="rag a">Monitoring</span></td><td><span class="trend down" title="Improving">↓</span></td><td>Director</td><td>One definition and Finance sign-off</td><td>Apr 30</td></tr>
+    <tr><td>Prospect score encodes bias</td><td>Low × High</td><td><span class="urg medium">Medium</span></td><td><span class="rag p">Open</span></td><td><span class="trend flat" title="Steady">→</span></td><td>Prospect Research</td><td>Holdout test and human review</td><td>May 14</td></tr>
+    <tr><td>Temporary gift-entry staff roll off before cross-training is done</td><td>Medium × Medium</td><td><span class="urg medium">Medium</span></td><td><span class="rag a">Monitoring</span></td><td><span class="trend up" title="Rising: contract ends Jan 8">↑</span></td><td>Director</td><td>Documented handoff and cross-training before the contract ends</td><td>Jan 8</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <h3>Benefits</h3>
+  <div class="table-scroll"><table class="ops-table">
+   <thead><tr><th>Project</th><th>Baseline</th><th>Target</th><th>Review</th></tr></thead>
+   <tbody>
+    <tr><td>Campaign close</td><td>18 open pledges</td><td>100% scheduled</td><td>Jun 30</td></tr>
+    <tr><td>NXT optimization</td><td>12 manual steps</td><td>8 or fewer</td><td>Apr 16</td></tr>
+    <tr><td>Data quality</td><td>94.2% address</td><td>95.0%</td><td>Mar 19</td></tr>
+    <tr><td>Board reporting</td><td>3 report versions</td><td>1 signed version</td><td>Apr 30</td></tr>
+    <tr><td>AI scoring</td><td>Baseline review</td><td>Validated lift</td><td>May 14</td></tr>
+   </tbody>
+  </table></div>
  </div>
  <p class="ops-note"><b>Annual portfolio review:</b> March request log, April scoring and capacity test, May portfolio decision with the VP, June published slate. The stop list is reviewed with the same rigor as the start list.</p>
 </section>
@@ -1198,7 +1220,8 @@ window.addEventListener('click',function(e){
 <!-- S -->
 <section class="block" id="work" aria-labelledby="work-title">
  <header class="block-head"><span class="letter" aria-hidden="true">R</span><div><p class="eyebrow">Role areas</p><h2 id="work-title">Six areas of the role, 27 responsibilities</h2></div><p class="dek">The six areas organize the work. Each card carries its own SMARTER strip and a SWOT with a working urgency rating: the duties, the measure, the readiness, the BC High context, the 90-day milestone and the gate.</p></header>
- <p class="swot-legend"><b>Urgency:</b> High = donor or finance impact within 30 days · Medium = control risk within 90 days · Low = monitor. SWOT is a working assessment from this sample, not a BC High audit.</p>
+ <p class="swot-legend" id="swot-summary-anchor"><b>Urgency:</b> High = donor or finance impact within 30 days · Medium = control risk within 90 days · Low = monitor. SWOT is a working assessment from this sample, not a BC High audit.</p>
+ <div id="swot-summary"></div>
  <div class="waffle"><a class="wgroup" href="#area-gifts" style="--n:5" aria-label="Gift processing & fund management: 5 responsibilities"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>Gift processing</b><small>5 responsibilities</small></a><a class="wgroup" href="#area-data" style="--n:8" aria-label="Database & systems: 8 responsibilities"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Database &amp; systems</b><small>8 responsibilities</small></a><a class="wgroup" href="#area-stewardship" style="--n:5" aria-label="Stewardship & donor relations: 5 responsibilities"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>Stewardship</b><small>5 responsibilities</small></a><a class="wgroup" href="#area-analytics" style="--n:4" aria-label="Prospect development & analytics: 4 responsibilities"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Prospect development</b><small>4 responsibilities</small></a><a class="wgroup" href="#area-team" style="--n:3" aria-label="Staff & departmental management: 3 responsibilities"><span class="cells" aria-hidden="true"><i></i><i></i><i></i></span><b>Staff &amp; team</b><small>3 responsibilities</small></a><a class="wgroup" href="#area-partners" style="--n:2" aria-label="School-wide partnership: 2 responsibilities"><span class="cells" aria-hidden="true"><i></i><i></i></span><b>School partners</b><small>2 responsibilities</small></a></div>
  <div class="work-grid"><article class="work-card" id="area-gifts"><div class="card-meta"><b>01</b><span>5 responsibilities</span></div><h3>Gift processing &amp; fund management</h3><p class="card-desc">Primary gift processing, final close review, fund and pledge controls, audit reporting.</p><div class="visual"><span class="visual-label">SYNTHETIC PREVIEW</span><svg viewBox="0 0 360 130" role="img" aria-label="SAMPLE June close. Finance posted 48,000 dollars plus a 4,500 dollar settlement equals 52,500 dollars gross gifts."><text x="12" y="21" class="v-muted" font-size="11">June close · gross receipts</text><rect x="12" y="35" width="264" height="25" rx="5" class="v-accent"/><text x="22" y="52" class="v-white" font-size="12">$48,000 posted</text><rect x="276" y="35" width="25" height="25" rx="5" class="v-pale"/><text x="12" y="86" class="v-strong" font-size="13">+ $4,500 settlement</text><text x="12" y="111" class="v-accent-text" font-size="19">$52,500 certified gross</text><text x="246" y="111" class="v-muted" font-size="12">$0 variance</text></svg></div><ul class="chips"><li>Primary processing</li><li>Funds &amp; pledges</li><li>Close &amp; audit</li></ul><p class="proof"><b>UAMS</b> · gift controls and gift-to-ledger reconciliation</p><a class="card-action" href="#sample-gift-close" data-sample="gift-close">Open gift operations &amp; controls <span aria-hidden="true">↗</span></a></article><article class="work-card" id="area-data"><div class="card-meta"><b>02</b><span>8 responsibilities</span></div><h3>Database &amp; systems</h3><p class="card-desc">Trustworthy donor records, integrations and reporting definitions.</p><div class="visual"><span class="visual-label">ILLUSTRATIVE PREVIEW</span><svg viewBox="0 0 360 130" role="img" aria-label="Illustrative CRM control flow. Source records pass duplicate, designation and access checks before release."><rect x="10" y="20" width="84" height="83" rx="5" class="v-soft"/><text x="22" y="43" class="v-muted" font-size="10">SOURCE</text><text x="22" y="67" class="v-strong" font-size="13">Gift feed</text><text x="22" y="88" class="v-muted" font-size="11">Record IDs</text><path d="M94 62H119M234 62H260" class="v-path"/><rect x="119" y="9" width="115" height="105" rx="5" class="v-pale"/><text x="132" y="31" class="v-accent-text" font-size="10">RELEASE CHECKS</text><text x="132" y="54" class="" font-size="11">✓ Duplicate key</text><text x="132" y="76" class="" font-size="11">✓ Fund code</text><text x="132" y="98" class="" font-size="11">✓ Access role</text><rect x="260" y="20" width="90" height="83" rx="5" class="v-soft"/><text x="273" y="43" class="v-muted" font-size="10">OUTPUT</text><text x="273" y="67" class="v-strong" font-size="13">Certified</text><text x="273" y="88" class="v-muted" font-size="11">Donor record</text></svg></div><ul class="chips"><li>Import checks</li><li>Data quality</li><li>Dashboard wireframe</li></ul><p class="proof"><b>UAMS + Harvard</b> · records governance and shared reporting</p><a class="card-action" href="#sample-crm-controls" data-sample="crm-controls">Open the CRM controls <span aria-hidden="true">↗</span></a></article><article class="work-card" id="area-stewardship"><div class="card-meta"><b>03</b><span>5 responsibilities</span></div><h3>Stewardship &amp; donor relations</h3><p class="card-desc">Connect donor intent, verified outcomes and reconciled financials.</p><div class="visual"><span class="visual-label">SYNTHETIC PREVIEW</span><svg viewBox="0 0 360 130" role="img" aria-label="Synthetic scholarship fund report. 15,000 dollars awarded and 3,000 dollars reserved from 18,000 dollars available, with four reporting checks: donor intent, impact verified, financials tie out, next report."><text x="12" y="20" class="v-muted" font-size="12">Scholarship fund · $18k available</text><rect x="12" y="32" width="280" height="20" rx="3" class="v-accent"/><rect x="292" y="32" width="56" height="20" rx="3" class="v-gold"/><text x="12" y="74" class="v-strong" font-size="14">$15k awarded</text><text x="348" y="74" class="v-muted" font-size="13" text-anchor="end">$3k reserved</text><text x="12" y="100" font-size="12.5"><tspan class="v-accent-text">✓</tspan> Donor intent</text><text x="190" y="100" font-size="12.5"><tspan class="v-accent-text">✓</tspan> Impact verified</text><text x="12" y="122" font-size="12.5"><tspan class="v-accent-text">✓</tspan> Financials tie out</text><text x="190" y="122" font-size="12.5"><tspan class="v-accent-text">✓</tspan> Next report</text></svg></div><ul class="chips"><li>Donor report</li><li>Reporting commitments</li><li>Service tiers</li></ul><p class="proof"><b>UAMS</b> · endowed and restricted-fund reporting with gift officers</p><a class="card-action" href="#sample-donor-report" data-sample="donor-report">Open the donor report <span aria-hidden="true">↗</span></a></article><article class="work-card" id="area-analytics"><div class="card-meta"><b>04</b><span>4 responsibilities</span></div><h3>Prospect development &amp; analytics</h3><p class="card-desc">Research, qualification, portfolio hygiene and the data that turns pipeline signals into priorities.</p><div class="visual"><span class="visual-label">ILLUSTRATIVE PREVIEW</span><svg viewBox="0 0 360 130" role="img" aria-label="Illustrative pipeline review separates certified receipts, pledges and open-proposal scenarios. The forecast band is a conceptual preview, not a prediction."><path d="M28 15V97H342M28 72H342M28 47H342" class="v-grid"/><path d="M28 91L86 85L145 70L203 59L260 32L337 17L337 65L260 68L203 71L145 83L86 91Z" class="v-pale"/><path d="M28 91L86 85L145 76L203 65L260 51L337 38" class="v-path" stroke-dasharray="5 4"/><path d="M28 94L86 88L145 82L203 71" class="v-path"/><text x="30" y="119" class="v-strong" font-size="11">Recorded receipts</text><text x="204" y="119" class="v-muted" font-size="11">Proposal scenarios</text><text x="231" y="15" class="v-muted" font-size="9">ILLUSTRATIVE</text></svg></div><ul class="chips"><li>Pipeline review</li><li>Forecast lab</li><li>Campaign gauge</li></ul><p class="proof"><b>Harvard FAS</b> · governed reporting · <b>UAMS</b> · prospect research</p><a class="card-action" href="#sample-pipeline-decisions" data-sample="pipeline-decisions">Open the analytics case <span aria-hidden="true">↗</span></a></article><article class="work-card" id="area-team"><div class="card-meta"><b>05</b><span>3 responsibilities</span></div><h3>Staff &amp; departmental management</h3><p class="card-desc">Protect core services while improving coverage and cross-training.</p><div class="visual"><span class="visual-label">ILLUSTRATIVE PREVIEW</span><svg viewBox="0 0 360 130" role="img" aria-label="Illustrative review coverage matrix for the director, database administrator and stewardship officer across intake, close and reports."><text x="164" y="20" class="v-muted" font-size="11">Intake</text><text x="231" y="20" class="v-muted" font-size="11">Close</text><text x="294" y="20" class="v-muted" font-size="11">Reports</text><text x="12" y="49" class="v-strong" font-size="12">Director</text><rect x="164" y="33" width="45" height="23" rx="5" class="v-pale"/><text x="180" y="49" class="v-accent-text" font-size="12">○</text><rect x="230" y="33" width="45" height="23" rx="5" class="v-accent"/><text x="246" y="49" class="v-white" font-size="12">●</text><rect x="296" y="33" width="45" height="23" rx="5" class="v-pale"/><text x="312" y="49" class="v-accent-text" font-size="12">○</text><text x="12" y="81" class="v-strong" font-size="12">Database admin</text><rect x="164" y="65" width="45" height="23" rx="5" class="v-accent"/><text x="180" y="81" class="v-white" font-size="12">●</text><rect x="230" y="65" width="45" height="23" rx="5" class="v-pale"/><text x="246" y="81" class="v-accent-text" font-size="12">○</text><rect x="296" y="65" width="45" height="23" rx="5" class="v-pale"/><text x="312" y="81" class="v-accent-text" font-size="12">○</text><text x="12" y="113" class="v-strong" font-size="12">Stewardship</text><rect x="164" y="97" width="45" height="23" rx="5" class="v-pale"/><text x="180" y="113" class="v-accent-text" font-size="12">○</text><rect x="230" y="97" width="45" height="23" rx="5" class="v-pale"/><text x="246" y="113" class="v-accent-text" font-size="12">○</text><rect x="296" y="97" width="45" height="23" rx="5" class="v-accent"/><text x="312" y="113" class="v-white" font-size="12">●</text></svg></div><ul class="chips"><li>90-day plan</li><li>Capacity model</li><li>Service levels</li></ul><p class="proof"><b>UAMS</b> · hired, supervised and reviewed three analysts</p><a class="card-action" href="#sample-team-delivery" data-sample="team-delivery">Open the team delivery plan <span aria-hidden="true">↗</span></a></article><article class="work-card" id="area-partners"><div class="card-meta"><b>06</b><span>2 responsibilities</span></div><h3>School-wide partnership</h3><p class="card-desc">Coordinate Finance, IT and Advancement around shared deadlines.</p><div class="visual"><span class="visual-label">ILLUSTRATIVE PREVIEW</span><svg viewBox="0 0 360 130" role="img" aria-label="Illustrative coordination map connecting Advancement Services with Finance, IT, gift officers and school partners."><path d="M85 27L180 65L275 27M85 103L180 65L275 103" class="v-path"/><rect x="123" y="40" width="114" height="49" rx="5" class="v-pale"/><text x="137" y="61" class="v-strong" font-size="12">Advancement</text><text x="148" y="78" class="v-strong" font-size="12">Services</text><rect x="10" y="7" width="100" height="31" rx="5" class="v-soft"/><text x="20" y="27" class="v-muted" font-size="11">Finance</text><rect x="250" y="7" width="100" height="31" rx="5" class="v-soft"/><text x="260" y="27" class="v-muted" font-size="11">IT</text><rect x="10" y="91" width="100" height="31" rx="5" class="v-soft"/><text x="20" y="111" class="v-muted" font-size="11">Gift officers</text><rect x="250" y="91" width="100" height="31" rx="5" class="v-soft"/><text x="260" y="111" class="v-muted" font-size="11">School partners</text></svg></div><ul class="chips"><li>Partner roles</li><li>Peak coverage</li><li>First-year calendar</li></ul><p class="proof"><b>Harvard FAS</b> · partnered across departments and central offices</p><a class="card-action" href="#sample-year" data-sample="year">Open the coordination calendar <span aria-hidden="true">↗</span></a></article></div>
 
@@ -1884,8 +1907,9 @@ window.addEventListener('click',function(e){
   const erf = x => { const t = 1 / (1 + .3275911 * Math.abs(x)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
   const PGOAL = 1 - (1 + erf((GOAL - MED) / SD / Math.SQRT2)) / 2, LO = MED - 1.2816 * SD, HI = MED + 1.2816 * SD;
   const WK = FEB27 * 7 / 21, WKLY = F26[7] * 7 / 28;
-  const DON = {y27: 3284, y26: 3190, ly: 4118, renewed: 2640};
+  const DON = {y27: 3284, y26: 3190, ly: 4118, renewed: 2640, sybuntPool: 3850, sybuntGiving: 3238};
   DON.lybunt = DON.ly - DON.renewed; // 2,640 renewed plus 644 new or returning = 3,284
+  DON.sybunt = DON.sybuntPool - DON.sybuntGiving; // gave two or more years ago, not FY26 or FY27
   const CONST0 = [['Alumni', .46, .58, 1.04], ['Current parents', .20, .18, 1.09], ['Past parents', .14, .12, 1.03], ['Grandparents and friends', .08, .09, 1.06], ['Foundations and companies', .12, .03, 1.07]];
   const KF = (GROW - 1) / sum(CONST0.map(c => c[1] * (c[3] - 1))), CONST = CONST0.map(c => [c[0], c[1], c[2], 1 + (c[3] - 1) * KF]);
   // daily, Monday February 22
@@ -1974,7 +1998,8 @@ window.addEventListener('click',function(e){
       ['Pace to goal and forecast', lines(MON, [{n: 'FY26 actual', c: C.grey, v: cum26, wd: 2}, {n: 'Goal path, FY26 pattern', c: C.ink, v: goalPath, dash: '5 4', wd: 1.5}, {n: 'FY27 to date', c: C.mar, v: cum27, dots: 1, wd: 3}, {n: 'FY27 forecast median', c: C.mar, v: Array(7).fill(null).concat(fc), dash: '3 4', wd: 2}], {fmt: v => '$' + (v / 1e6).toFixed(1) + 'M', band: [7, lo, hi], label: 'Cumulative Fund for BC High dollars, FY26, FY27 and the goal path'}) + note(`Shaded band is the 80% forecast range: the rest of FY26’s monthly pattern, scaled by FY27’s lead so far, with 6% uncertainty on the remaining ${mus(REM)}.`)],
       ['Who is giving, fiscal year to date', two(vbars(CONST.map(c => c[0].split(' ')[0]), [{n: 'FY26 same day', c: C.grey, v: CONST.map(c => c[1] * C26 / 1e3)}, {n: 'FY27', c: C.mar, v: CONST.map(c => c[1] * C26 * c[3] / 1e3)}], {fmt: v => '$' + n0(v) + 'K', h: 230, label: 'Dollars by constituency, FY26 and FY27 same day'}), table(['Constituency', 'FY27 dollars', 'Change', 'Donors'], CONST.map(c => [c[0], usd(c[1] * C26 * c[3]), '+' + p1(c[3] - 1), n0(c[2] * DON.y27)])))],
       ['Reunion classes, participation to date', two(vbars(['1977', '1987', '1997', '2002', '2007', '2017'], [{n: 'Last reunion, full year', c: C.grey, v: [38, 31, 24, 21, 17, 9]}, {n: 'This year to date', c: C.gold, v: [33, 26, 21, 14, 15, 8]}], {fmt: v => Math.round(v) + '%', h: 220, vals: true, vfmt: v => v + '%', label: 'Reunion class participation'}), note('By late February a reunion class is on track at about 80% of last reunion’s participation. 2002 is at 67%, so its class agents get a call list this week, ahead of the spring reunion mailing.'))],
-      ['Renewals and LYBUNT', tiles([['FY26 donors not yet renewed', n0(DON.lybunt), 'LYBUNT'], ['Renewed so far', n0(DON.renewed), `${p1(DON.renewed / DON.ly)} of ${n0(DON.ly)} FY26 donors`], ['LYBUNT gave $1,000 or more', '74', 'assigned to officers', 'warn'], ['Expected renewals by June 30', '920', 'from FY26 timing']]) + note('A LYBUNT donor gave last year but not yet this year. The 74 leadership LYBUNT donors are split among the four gift officers, each with a call or visit before the March 15 spring appeal.')],
+      ['Renewals, LYBUNT and SYBUNT', tiles([['FY26 donors not yet renewed', n0(DON.lybunt), 'LYBUNT'], ['Renewed so far', n0(DON.renewed), `${p1(DON.renewed / DON.ly)} of ${n0(DON.ly)} FY26 donors`], ['LYBUNT gave $1,000 or more', '74', 'assigned to officers', 'warn'], ['Lapsed 2 or more years', n0(DON.sybunt), 'SYBUNT']]) + note('A LYBUNT donor gave last year but not yet this year. A SYBUNT donor last gave two or more years ago. The 74 leadership LYBUNT donors are split among the four gift officers for a call or visit before the March 15 spring appeal. SYBUNT donors go on the fall reactivation mailing instead, since the return on a call is lower this far out.') +
+      table(['Segment', 'Definition', 'Count', 'Average last gift', 'Plan'], [['LYBUNT', 'Gave FY26, not yet FY27', n0(DON.lybunt), usd(185), '74 leadership donors called by Mar 15, the rest on the spring appeal'], ['SYBUNT', 'Last gave FY25 or earlier, not FY26 or FY27', n0(DON.sybunt), usd(95), 'Fall reactivation mailing, no calls, reviewed again in September']], {num: false})],
       ['Gift officer activity, fiscal year to date', table(['Officer', 'Portfolio', 'Visits', 'Asks made', 'Dollars closed', 'Leadership LYBUNT'], [['Officer A', '150', '71', '44', usd(412500), '18'], ['Officer B', '145', '63', '39', usd(356000), '21'], ['Officer C', '140', '55', '31', usd(244750), '17'], ['Officer D, new in September', '90', '34', '16', usd(98000), '18']])],
       ['Spring readiness, appeal March 15 and reunions', table(['Item', 'Status', 'Owner'], [['Appeal list cleaned: 3 duplicate records merged, 29 possible deceased records checked and suppressed, 341 addresses updated', st('ok', 'Done'), 'DBA'], ['Spring appeal email list frozen', st('ok', 'On track for Thu'), 'DBA'], ['Reunion class goals and leaderboard by class year', st('ok', 'Ready'), 'Director'], ['$100,000 trustee fiscal year-end match recorded as a challenge, not a gift', st('ok', 'Done'), 'Director'], ['Online form fund codes mapped for reunion gifts', st('ok', 'Done'), 'DBA'], ['Acknowledgment templates for reunion gifts approved', st('warn', 'In review'), 'Stewardship']], {num: false})],
       ['Decisions', note('Last week: <b>3 decisions</b>, all done. <b>1 decision needs you this week.</b>') + table(['Decision', 'Owner', 'Status'], [['Split the 74 leadership LYBUNT donors across all four officers', 'Director of the Fund', st('ok', 'Done')], ['Add reunion class goals to the weekly report', 'Director', st('ok', 'Done')], ['Move the spring appeal email to March 15, after mid-winter break', 'VP', st('ok', 'Done')], ['Approve two temporary gift entry staff for December 15 to January 8 next year, about $6,800', 'VP', st('warn', 'Your decision by Mar 5')]], {num: false})]]}; };
@@ -2114,6 +2139,14 @@ window.addEventListener('click',function(e){
   el.innerHTML = `<summary><span class="swot-label">SWOT</span><span class="urg ${d.u.toLowerCase()}">Urgency: ${d.u}</span><span class="swot-why">${d.why}</span></summary><div class="swot-grid"><div><h4>Strengths</h4>${list(d.s)}</div><div><h4>Weaknesses</h4>${list(d.w)}</div><div><h4>Opportunities</h4>${list(d.o)}</div><div><h4>Threats</h4>${list(d.t)}</div></div><p class="swot-action"><b>Priority action:</b> ${d.a}</p>`;
   if (block) block.after(el); else card.appendChild(el);
  });
+ const sumHost = document.getElementById('swot-summary');
+ if (sumHost) {
+  const rows = Object.keys(W).map(id => {
+   const d = W[id], h3 = document.querySelector(`#${id} h3`), name = h3 ? h3.textContent.trim() : id;
+   return `<tr><td><a href="#${id}">${name}</a></td><td><span class="urg ${d.u.toLowerCase()}">${d.u}</span></td><td>${d.s[0]}</td><td>${d.w[0]}</td><td>${d.o[0]}</td><td>${d.t[0]}</td><td>${d.a}</td></tr>`;
+  }).join('');
+  sumHost.innerHTML = `<h3 class="sub" style="margin-top:0">SWOT at a glance, all six areas</h3><div class="table-scroll"><table class="ops-table swot-sum"><thead><tr><th>Role area</th><th>Urgency</th><th>Top strength</th><th>Top weakness</th><th>Top opportunity</th><th>Top threat</th><th>Priority action</th></tr></thead><tbody>${rows}</tbody></table></div><p class="ops-note">Each card below opens its own SWOT with a second strength, weakness, opportunity and threat.</p>`;
+ }
 })();
 
 /* ---------- responsibilities inside each role area ---------- */
@@ -2154,8 +2187,8 @@ window.addEventListener('click',function(e){
  const MAP = {
   '#overview':[['At a glance','overview'],['Executive dashboard','bch-command'],['$150M campaign success story','bch-campaign-success'],['Live reconciliation','bch-reconcile'],['The plan','brief'],['The work frame','workframe'],['Metrics','metrics'],['30-day baseline','baseline']],
   '#ops':[['Batch intelligence','bch-batch-viz'],['Batch board','ops-batch'],['Capacity planning','bch-capacity'],['Close and audit','ops-close'],['System health','ops-systems'],['Data quality','ops-quality']],
-  '#projects':[['Portfolio','project-portfolio'],['Interactive project priorities','bch-project-viz'],['Campaign stewardship scenario','bch-campaign'],['Prioritization','project-priorities'],['Campaign-close charter','project-charter'],['RAID and benefits','project-raid']],
-  '#work':[['Visual role coverage','bch-role-viz'],['Gift processing','area-gifts'],['Database and systems','area-data'],['Stewardship','area-stewardship'],['Prospect development','area-analytics'],['Staff and team','area-team'],['School partners','area-partners'],['Prospect development plan (detail)','pipeline'],['Pipeline simulator','bch-pipeline-viz']],
+  '#projects':[['Portfolio','project-portfolio'],['Interactive project priorities','bch-project-viz'],['Campaign stewardship scenario','bch-campaign'],['Prioritization','project-priorities'],['Campaign-close charter','project-charter'],['Risk tracking and benefits','project-raid']],
+  '#work':[['Visual role coverage','bch-role-viz'],['SWOT at a glance','swot-summary-anchor'],['Gift processing','area-gifts'],['Database and systems','area-data'],['Stewardship','area-stewardship'],['Prospect development','area-analytics'],['Staff and team','area-team'],['School partners','area-partners'],['Prospect development plan (detail)','pipeline'],['Pipeline simulator','bch-pipeline-viz']],
   '#evidence':[['Eleven sample reports','reports'],['Forecast, budget and models','fbm'],['Four targets','measures'],['Pilot economics simulator','bch-roi-viz'],['Donor impact & scholarship','bch-impact-viz'],['Campaign story & evidence','bch-campaign-evidence'],['Career evidence','bch-career'],['Ready by day 30','ready'],['First 90 days','approach'],['90-day task drill-down','bch-roadmap'],['Three gates','review'],['27 responsibilities','coverage']],
   '#playbook':[['Definitions','playbook'],['Gift-to-board infographic','bch-lineage-viz'],['Lineage and control totals','lineage'],['Data dictionary','data-dictionary'],['What is not a source of truth','playbook'],['Report control block','playbook']]
  };
@@ -2206,8 +2239,8 @@ window.addEventListener('click',function(e){
   ['Executive dashboard',[['Six decision signals','ex-signals'],['Visual briefing','ex-visual'],['Decisions this month','ex-decide'],['Sample reports by audience','ex-reports']]],
   ['Plan',[['At a glance','overview'],['Executive dashboard','bch-command'],['$150M campaign success story','bch-campaign-success'],['Live reconciliation','bch-reconcile'],['The plan','brief'],['The work frame','workframe'],['Metrics','metrics'],['30-day baseline','baseline']]],
   ['Operations',[['Batch intelligence','bch-batch-viz'],['Batch board','ops-batch'],['Capacity planning','bch-capacity'],['Close and audit','ops-close'],['System health','ops-systems'],['Data quality','ops-quality']]],
-  ['Projects',[['Portfolio','project-portfolio'],['Interactive project priorities','bch-project-viz'],['Campaign stewardship scenario','bch-campaign'],['Prioritization','project-priorities'],['Campaign-close charter','project-charter'],['RAID and benefits','project-raid']]],
-  ['Role areas',[['Visual role coverage','bch-role-viz'],['Gift processing','area-gifts'],['Database and systems','area-data'],['Stewardship','area-stewardship'],['Prospect development','area-analytics'],['Staff and team','area-team'],['School partners','area-partners'],['Prospect development plan (detail)','pipeline'],['Pipeline simulator','bch-pipeline-viz']]],
+  ['Projects',[['Portfolio','project-portfolio'],['Interactive project priorities','bch-project-viz'],['Campaign stewardship scenario','bch-campaign'],['Prioritization','project-priorities'],['Campaign-close charter','project-charter'],['Risk tracking and benefits','project-raid']]],
+  ['Role areas',[['Visual role coverage','bch-role-viz'],['SWOT at a glance','swot-summary-anchor'],['Gift processing','area-gifts'],['Database and systems','area-data'],['Stewardship','area-stewardship'],['Prospect development','area-analytics'],['Staff and team','area-team'],['School partners','area-partners'],['Prospect development plan (detail)','pipeline'],['Pipeline simulator','bch-pipeline-viz']]],
   ['Evidence',[['Eleven sample reports','reports'],['Forecast, budget and models','fbm'],['Four targets','measures'],['Pilot economics simulator','bch-roi-viz'],['Donor impact & scholarship','bch-impact-viz'],['Campaign story & evidence','bch-campaign-evidence'],['Career evidence','bch-career'],['Ready by day 30','ready'],['First 90 days','approach'],['90-day task drill-down','bch-roadmap'],['Three gates','review'],['27 responsibilities','coverage']]],
   ['Playbook',[['Definitions','playbook'],['Gift-to-board infographic','bch-lineage-viz'],['Lineage and control totals','lineage'],['Data dictionary','data-dictionary'],['What is not a source of truth','playbook'],['Report control block','playbook']]]
  ];
@@ -2751,7 +2784,7 @@ window.__FB={C27,BASE,BEST,BT,AUCM,AUCR,AUCP,AUCPR,lyexp,CASH,allow,BT0,BTF,DEC,
 (function(){'use strict';
 const D=window.BCH_DATA;if(!D)return;
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],sum=a=>a.reduce((x,y)=>x+y,0);
-const M=v=>'$'+(v/1e6).toFixed(2)+'M',K=v=>'$'+Math.round(v/1000).toLocaleString('en-US')+'K',N=v=>Math.round(v).toLocaleString('en-US'),P=v=>(v*100).toFixed(1)+'%';
+const M=v=>'$'+(v/1e6).toFixed(2)+'M',M3=v=>'$'+(v/1e6).toFixed(3)+'M',K=v=>'$'+Math.round(v/1000).toLocaleString('en-US')+'K',N=v=>Math.round(v).toLocaleString('en-US'),P=v=>(v*100).toFixed(1)+'%';
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const svg=(w,h,label,inner)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${E(label)}"><desc>${E(label)}</desc>${inner}</svg>`;
 const T=(x,y,t,c='x-ax',a='')=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" class="${c}" ${a}>${t}</text>`;
@@ -2764,7 +2797,7 @@ const ackN=136,ackT=142,ack=ackN/ackT;
 const unexplained=Math.round(D.OCTCRM+sum(D.BRIDGE.map(b=>b[1]))-D.OCTGL);
 const lybunt=D.DON.ly-D.DON.renewed,donDiff=D.DON.y27-D.DON.y26;
 const old180=D.PL.age[2];
-function barViz(){const W=300,H=46,x=v=>8+v/(D.HI*1.04)*(W-16);return svg(W,H,`Raised ${M(ytd)} to date, forecast ${M(D.MED)}, goal ${M(D.GOAL)}`,
+function barViz(){const W=300,H=46,x=v=>8+v/(D.HI*1.04)*(W-16);return svg(W,H,`Raised ${M3(ytd)} to date, forecast ${M3(D.MED)}, goal ${M(D.GOAL)}`,
  `<rect x="8" y="16" width="${W-16}" height="12" rx="3" class="x-pale"/><rect x="${x(D.LO)}" y="12" width="${x(D.HI)-x(D.LO)}" height="20" class="x-band"/><rect x="8" y="16" width="${x(ytd)-8}" height="12" rx="3" class="x-slate"/><line x1="${x(D.MED)}" x2="${x(D.MED)}" y1="10" y2="34" class="x-gold-s" stroke-width="3"/><line x1="${x(D.GOAL)}" x2="${x(D.GOAL)}" y1="6" y2="38" class="x-mar-s" stroke-width="2" stroke-dasharray="3 2"/>${T(8,44,'To date '+M(ytd))}${T(x(D.GOAL),8,'Goal',"x-ax","text-anchor='middle'")}${T(W-8,44,'Forecast '+M(D.MED),'x-ax',"text-anchor='end'")}`)}
 function agingViz(){const W=300,H=58,mx=Math.max(...D.PL.age.map(a=>a[2]));return svg(W,H,'Past-due pledge balance by age: '+D.PL.age.map(a=>a[0]+' '+K(a[2])).join(', '),D.PL.age.map((a,i)=>{const y=4+i*18,w=(a[2]/mx)*(W-170);return T(0,y+11,a[0],'x-ax')+`<rect x="104" y="${y}" width="${w}" height="13" rx="2" class="${i===2?'x-mar':'x-gold'}"/>`+T(110+w,y+11,K(a[2])+' · '+a[1],'x-ax')}).join(''))}
 function gaugeViz(){const W=300,H=40,x=v=>8+(v-.8)/.2*(W-16);return svg(W,H,`${P(ack)} on time against a 95% standard`,`<rect x="8" y="12" width="${W-16}" height="12" rx="3" class="x-pale"/><rect x="8" y="12" width="${x(ack)-8}" height="12" rx="3" class="x-green"/><line x1="${x(.95)}" x2="${x(.95)}" y1="6" y2="30" class="x-mar-s" stroke-width="2"/>${T(x(.95),38,'95% standard','x-ax',"text-anchor='middle'")}${T(8,38,'80%')}${T(W-8,38,'100%','x-ax',"text-anchor='end'")}`)}
@@ -2774,14 +2807,14 @@ function donorViz(){const W=300,H=52,mx=D.DON.ly,x=v=>v/mx*(W-120);return svg(W,
  T(0,36,'FY26 donors')+`<rect x="84" y="26" width="${x(D.DON.renewed)}" height="13" class="x-green"/><rect x="${84+x(D.DON.renewed)}" y="26" width="${x(lybunt)}" height="13" class="x-gold"/>`+T(90+x(D.DON.ly),36,N(D.DON.ly),'x-val')+T(84,50,'Green renewed · gold not yet renewed'))}
 function dotsViz(){const W=300,H=34,items=[1,1,1,1,1,1,1,1,0];return svg(W,H,'8 of 9 overnight data checks pass, 1 flagged',items.map((v,i)=>`<circle cx="${12+i*24}" cy="12" r="8" class="${v?'x-green':'x-gold'}"/>`).join('')+T(0,32,'Overnight checks · 1 flag, 3 possible duplicates'))}
 const SIG=[
- [s1,'Fund for BC High','FY27 forecast against the $5.0M goal',M(D.MED),`${P(D.PGOAL)} chance of reaching the goal. ${M(ytd)} raised to date, ${ahead.toFixed(1)}% ahead of FY26 at this date.`,barViz(),'month'],
- ['watch','Campaign pledges','Past-due pledge payments',K(D.PDUE),`$${(D.PL.out/1e6).toFixed(1)}M outstanding on ${D.PL.n} campaign pledges. ${D.PDN} pledges are past due, ${old180[1]} of them over 180 days.`,agingViz(),'pledge'],
- [ack>=.95?'ok':'watch','Stewardship','Acknowledgments within 3 business days',P(ack),`${ackN} of ${ackT} on time. One $50,000 leadership gift needs the President’s signature.`,gaugeViz(),'flash'],
- [unexplained===0?'ok':'hold','Finance','January close, CRM to general ledger','$'+N(unexplained)+' unexplained',`CRM $${N(D.OCTCRM)} ties to the ledger at $${N(D.OCTGL)} through three explained timing items.`,bridgeViz(),'month'],
- [donDiff>=0?'watch':'hold','Donors','Donors to date and renewals',N(D.DON.y27),`${donDiff>=0?'+':''}${N(donDiff)} against this date last year. ${N(lybunt)} of last year’s donors have not renewed yet.`,donorViz(),'week'],
- ['watch','Data quality','Overnight checks before the March appeal','8 of 9 pass','3 possible duplicates are with the DBA. 29 possible deceased records stay on do-not-mail until confirmed.',dotsViz(),'data']
+ [s1,'Fund for BC High','FY27 forecast against the $5.0M goal',M3(D.MED),`Forecast median for June 30, with a ${Math.round(D.PGOAL*100)}% chance of reaching the goal. ${M3(ytd)} raised to date, ${ahead.toFixed(1)}% ahead of FY26 at this date.`,barViz(),'week',M3(D.MED)],
+ ['watch','Campaign pledges','Past-due pledge payments','$'+N(D.PDUE),`$${(D.PL.out/1e6).toFixed(2)}M outstanding on ${D.PL.n} campaign pledges. ${D.PDN} pledges are past due, ${old180[1]} of them over 180 days.`,agingViz(),'pledge','$'+N(D.PDUE)],
+ [ack>=.95?'ok':'watch','Stewardship','Acknowledgments within 3 business days',P(ack),`${ackN} of ${ackT} on time. One $50,000 leadership gift needs the President’s signature.`,gaugeViz(),'flash',P(ack)],
+ [unexplained===0?'ok':'hold','Finance','January close, CRM to general ledger','$'+N(unexplained)+' unexplained',`CRM $${N(D.OCTCRM)} ties to the ledger at $${N(D.OCTGL)} through three explained timing items.`,bridgeViz(),'month','$0'],
+ [donDiff>=0?'watch':'hold','Donors','Donors to date and renewals',N(D.DON.y27),`${donDiff>=0?'+':''}${N(donDiff)} against this date last year. ${N(lybunt)} of last year’s donors have not renewed yet.`,donorViz(),'week',N(D.DON.y27)],
+ ['watch','Data quality','Overnight checks before the March appeal','8 of 9 pass','3 possible duplicates are with the DBA. 29 possible deceased records stay on do-not-mail until confirmed.',dotsViz(),'day','8 of 9']
 ];
-q('#ex-sig').innerHTML=SIG.map(s=>`<article class="sg ${s[0]}"><div class="sg-h"><span class="st ${s[0]}">${LAB[s[0]]}</span><span>${s[1]}</span></div><h4>${s[2]}</h4><div class="sg-n">${s[3]}</div><p>${s[4]}</p>${s[5]}<button type="button" class="sg-go" data-ex-report="${s[6]}">Show the report ↓</button></article>`).join('');
+q('#ex-sig').innerHTML=SIG.map(s=>`<article class="sg ${s[0]}"><div class="sg-h"><span class="st ${s[0]}">${LAB[s[0]]}</span><span>${s[1]}</span></div><h4>${s[2]}</h4><div class="sg-n">${s[3]}</div><p>${s[4]}</p>${s[5]}<button type="button" class="sg-go" data-ex-report="${s[6]}" data-ex-find="${E(s[7])}">Show the report ↓</button></article>`).join('');
 const pd=q('#ex-pdue');if(pd)pd.textContent=`${K(D.PDUE)} across ${D.PDN} pledges is past due.`;
 
 /* ---------- visual briefing ---------- */
@@ -2806,7 +2839,7 @@ function channelChart(big){const W=big?860:560,rh=big?44:36,L=big?250:210,H=D.CH
  return svg(W,H,`Monday’s ${D.DAYG} gifts, ${'$'+N(D.DAYD)}, by channel: `+D.CH.map(c=>`${c[0]} ${c[1]} gifts $${N(c[2])}`).join(', '),
   D.CH.map((c,i)=>{const y=6+i*rh,w=c[2]/mx*(W-L-140);return T(L-10,y+16,c[0],'x-lab',"text-anchor='end'")+`<rect x="${L}" y="${y+3}" width="${w}" height="${rh-14}" rx="3" class="${c[0].startsWith('Stock')?'x-gold':'x-slate'}"/>`+T(L+w+8,y+16,'$'+N(c[2])+' · '+c[1]+(c[1]===1?' gift':' gifts'),'x-val')}).join(''))}
 const FIGS=[
- ['pace','Fund for BC High pace','FY27 is '+ahead.toFixed(1)+'% ahead of FY26. The forecast range sits around the $5.0M goal.',paceChart,'month'],
+ ['pace','Fund for BC High pace','FY27 is '+ahead.toFixed(1)+'% ahead of FY26. The forecast range sits around the $5.0M goal.',paceChart,'week'],
  ['const','Where FY27 dollars come from','Current parents grow fastest. Alumni give the most.',constChart,'week'],
  ['pledge','Campaign pledge payments','Collections track the schedule. The gap is the past-due list.',pledgeChart,'pledge'],
  ['chan','Monday’s gifts by channel',`${D.DAYG} gifts for $${N(D.DAYD)}. Every batch tied to the bank deposit.`,channelChart,'day']];
@@ -2824,11 +2857,19 @@ function paintRC(fade){if(!AUD.length)return;const a=AUD[curA];if(!a.items.some(
  q('#ex-cad').innerHTML=a.items.map(t=>`<button type="button" class="ex-c" data-ex-k="${t[0]}" aria-pressed="${t[0]===curK}"><span>${E(t[2])}</span>${E(t[1])}</button>`).join('');
  const sh=q('#ex-sheet'),draw=()=>{sh.innerHTML=RP&&RP.html?RP.html(curK):'';sh.classList.remove('fade')};
  if(fade){sh.classList.add('fade');setTimeout(draw,140)}else draw()}
-(function tryRC(n){if(readAud())paintRC(false);else if(n>0)setTimeout(()=>tryRC(n-1),250)})(20);
-function openReport(k){const ai=AUD.findIndex(a=>a.items.some(i=>i[0]===k));if(ai<0)return;curA=ai;curK=k;paintRC(true);
- const card=q('#ex-reports');if(card){const y=card.getBoundingClientRect().top+scrollY-((q('.topbar')||{}).offsetHeight||0)-10;document.documentElement.classList.add('nf-out');setTimeout(()=>{scrollTo({top:y,behavior:'instant'});document.documentElement.classList.remove('nf-out')},130)}}
+function nameButtons(){const title=k=>{for(const a of AUD){const i=a.items.find(x=>x[0]===k);if(i)return i[1]}return ''};qa('.sg-go[data-ex-report]').forEach(b=>{const t=title(b.dataset.exReport);if(t){b.textContent='Open the '+t+' ↓';b.title='Opens '+t+' in Sample reports below'}})}
+(function tryRC(n){if(readAud()){paintRC(false);nameButtons()}else if(n>0)setTimeout(()=>tryRC(n-1),250)})(20);
+function openReport(k,find){const ai=AUD.findIndex(a=>a.items.some(i=>i[0]===k));if(ai<0)return;curA=ai;curK=k;paintRC(true);
+ const card=q('#ex-reports');if(!card)return;document.documentElement.classList.add('nf-out');
+ setTimeout(()=>{const top=((q('.topbar')||{}).offsetHeight||0);let y=card.getBoundingClientRect().top+scrollY-top-10;
+  const sh=q('#ex-sheet'),note=q('#ex-from');let hit=null;
+  if(find){const tiles=[...sh.querySelectorAll('.rp-tile')];hit=tiles.find(t=>{const b=t.querySelector('b');return b&&b.textContent.trim()===find})||tiles.find(t=>t.textContent.includes(find))||null}
+  if(note){if(hit){const lab=(hit.querySelector('span')||{}).textContent||'';note.innerHTML=`<b>${E(find)}</b> from the dashboard appears in this report under <b>${E(lab)}</b>, outlined below.`;note.hidden=false}else note.hidden=true}
+  if(hit){hit.classList.add('ex-hit');const ny=note.getBoundingClientRect().top+scrollY-top-12,hb=hit.getBoundingClientRect().bottom+scrollY;y=(hb-ny<=innerHeight-top-24)?ny:hit.getBoundingClientRect().top+scrollY-top-innerHeight*.3;setTimeout(()=>hit.classList.remove('ex-hit'),4000)}
+  scrollTo({top:y,behavior:'instant'});document.documentElement.classList.remove('nf-out')},200)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-ex-aud],[data-ex-k],#ex-print');if(!t)return;
  if(t.id==='ex-print'){document.body.classList.add('print-ex');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('print-ex'),400)},60);return}
+ const fr=q('#ex-from');if(fr)fr.hidden=true;
  if(t.dataset.exAud!==undefined){curA=+t.dataset.exAud;curK=AUD[curA].items[0][0];paintRC(true);return}
  if(t.dataset.exK){curK=t.dataset.exK;paintRC(true)}});
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-ex'));
@@ -2837,7 +2878,7 @@ window.addEventListener('afterprint',()=>document.body.classList.remove('print-e
 document.addEventListener('click',e=>{const t=e.target.closest('[data-mode],[data-ex-report],[data-ex-zoom],[data-ex-go]');if(!t)return;
  if(t.dataset.mode){e.preventDefault();window.BCH_showGroup&&window.BCH_showGroup(t.dataset.mode==='exec'?'exec':'overview',true);try{history.replaceState(null,'',t.dataset.mode==='exec'?'#exec':'#overview')}catch(_){}return}
  if(t.dataset.exZoom){openZoom(t.dataset.exZoom,t);return}
- if(t.dataset.exReport){if(zoom&&zoom.open)zoom.close();openReport(t.dataset.exReport);return}
+ if(t.dataset.exReport){if(zoom&&zoom.open)zoom.close();openReport(t.dataset.exReport,t.dataset.exFind||'');return}
  if(t.dataset.exGo){const id=t.dataset.exGo,el=document.getElementById(id);const sec=el&&el.closest('main > section');const g=id==='ops'?'ops':'evidence';window.BCH_showGroup&&window.BCH_showGroup(g,false);setTimeout(()=>{if(el){const y=el.getBoundingClientRect().top+scrollY-((q('.topbar')||{}).offsetHeight||0)-10;scrollTo({top:y,behavior:'instant'})}},180)}});
 })();
 </script>
